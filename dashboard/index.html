@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN RADAR <span class="tag">model radar-1</span></div>
+  <p class="sub">Pre-token protocols ranked by implied launch value — a model estimate, not a market valuation.</p>
+  <p class="meta" id="meta">Loading snapshot…</p>
+  <nav class="tabs">
+    <a href="#/" id="tab-board">Board</a>
+    <a href="#/live" id="tab-live">Live tokens · 24</a>
+  </nav>
+</header>
+
+<main>
+  <section id="controls" class="panel">
+    <div class="ctl-row">
+      <input id="q" type="search" placeholder="Search name, slug or category…" autocomplete="off">
+      <button id="reset" type="button">Reset filters</button>
+    </div>
+    <div class="ctl-row chips" id="chips-status">
+      <span class="lbl">Launch status</span>
+      <button type="button" data-f="status" data-v="all">All 200</button>
+      <button type="button" data-f="status" data-v="watchlist">40 watchlist</button>
+      <button type="button" data-f="status" data-v="early">160 early below floor</button>
+    </div>
+    <div class="ctl-row chips" id="chips-conf">
+      <span class="lbl">Confidence</span>
+      <button type="button" data-f="confidence" data-v="all">All</button>
+      <button type="button" data-f="confidence" data-v="high">High</button>
+      <button type="button" data-f="confidence" data-v="medium">Medium</button>
+      <button type="button" data-f="confidence" data-v="low">Low</button>
+    </div>
+    <div class="ctl-row">
+      <label>Category <select id="f-cat"><option value="all">All categories</option></select></label>
+      <label>TVL <select id="f-tvl">
+        <option value="all">Any TVL</option>
+        <option value="50">≥ $50M (watchlist floor)</option>
+        <option value="10">$10M – $50M</option>
+        <option value="5">Under $10M</option>
+      </select></label>
+      <span id="count" class="count"></span>
+    </div>
+  </section>
+
+  <section id="view-board" class="panel">
+    <table id="board">
+      <thead><tr>
+        <th data-sort="rank">#</th>
+        <th data-sort="name">Protocol</th>
+        <th data-sort="category">Category</th>
+        <th data-sort="chains">Chains</th>
+        <th data-sort="tvl_usd" class="num">TVL</th>
+        <th data-sort="change_7d" class="num">7d</th>
+        <th data-sort="age_days" class="num">Age</th>
+        <th data-sort="implied_value_usd" class="num">Implied value</th>
+        <th data-sort="confidence">Confidence</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="hint">Click a column header to sort. Click a protocol for its detail view and farm plan.</p>
+  </section>
+
+  <section id="view-live" class="panel" hidden>
+    <h2>Live tokens <span class="tag">market value, not a model estimate</span></h2>
+    <p class="sub">The 24 largest protocols whose token already trades, by market cap. Shown separately so the board stays pre-token only.</p>
+    <table id="livetab">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">7d</th><th class="num">Market cap</th><th>Token</th>
+      </tr></thead>
+      <tbody id="liverows"></tbody>
+    </table>
+  </section>
+
+  <section id="view-detail" class="panel" hidden></section>
+</main>
+
+<footer>
+  <p>“Records no token” means the snapshot records no token for a protocol — it is not proof the protocol has none. Implied value = TVL × 0.25 × growth × maturity (see METHODOLOGY.md). Data: frozen DefiLlama snapshot, as_of 2026-11-14.</p>
+  <p><a href="METHODOLOGY.md">Methodology</a> · Dashboard renders fully offline from data.js — no network requests.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
